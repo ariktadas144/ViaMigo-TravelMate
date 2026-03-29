@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViAmigo - Budget Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .budget-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            max-width: 600px;
+            margin: 4rem auto;
+            text-align: center;
+        }
+        .budget-result {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: var(--bg-color);
+            border-radius: 15px;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--secondary);
+            border: 2px dashed #cbd5e1;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">🌴 ViAmigo</a>
+        <div class="nav-links">
+            <a href="index.html" data-i18n="nav_home">Home</a>
+            <a href="about.html" data-i18n="nav_about">About</a>
+            <a href="destinations.html" data-i18n="nav_destinations">Destinations</a>
+            <a href="planner.html" data-i18n="nav_planner">Planner</a>
+            <a href="budget.html" data-i18n="nav_budget">Budget</a>
+            <a href="weather.html" data-i18n="nav_weather">Weather</a>
+            <a href="experiences.html" data-i18n="nav_experiences">Experiences</a>
+            <a href="faq.html" data-i18n="nav_faq">FAQ</a>
+            <a href="contact.html" data-i18n="nav_contact">Contact</a>
+        </div>
+        <div class="nav-actions">
+            <a href="profile.html" data-i18n="nav_profile" style="font-weight:600;margin-right:1rem;">Profile</a>
+            <button id="lang-toggle" class="lang-toggle">HI</button>
+        </div>
+    </nav>
+
+    <div class="budget-card">
+        <h1 data-i18n="title_budget" style="color:var(--primary); margin-bottom: 2rem;">Budget Calculator</h1>
+        <form id="budget-form" style="text-align: left;">
+            <div class="form-group">
+                <label>Number of Travelers</label>
+                <input type="number" id="travelers" class="form-control" value="2" min="1">
+            </div>
+            <div class="form-group">
+                <label>Trip Duration (Days)</label>
+                <input type="number" id="days" class="form-control" value="7" min="1">
+            </div>
+            <div class="form-group">
+                <label>Accommodation Quality</label>
+                <select id="acc-quality" class="form-control">
+                    <option value="4000">Hostel (₹4000/night)</option>
+                    <option value="12000">Standard Hotel (₹12000/night)</option>
+                    <option value="32000">Luxury Resort (₹32000/night)</option>
+                </select>
+            </div>
+            <button type="button" class="btn-primary" id="btn-calc" data-i18n="btn_calculate" style="width: 100%;">Calculate Estimate</button>
+        </form>
+
+        <div id="res-box" style="display: none;">
+            <p style="margin-top: 2rem; color: var(--text-light);">Estimated Total Cost</p>
+            <div class="budget-result" id="total-cost">$0</div>
+        </div>
+    </div>
+
+    <script src="translations.js"></script>
+    <script src="main.js"></script>
+    <script>
+        document.getElementById('btn-calc').addEventListener('click', () => {
+            const travelers = parseInt(document.getElementById('travelers').value) || 1;
+            const days = parseInt(document.getElementById('days').value) || 1;
+            const acc = parseInt(document.getElementById('acc-quality').value) || 4000;
+            
+            // basic formula: (accommodation per night) * (days) + (food/activities ~ 8000 per person per day)
+            const accCost = acc * days;
+            const extraCost = 8000 * travelers * days;
+            const total = accCost + extraCost;
+            
+            document.getElementById('total-cost').innerText = '₹' + total.toLocaleString('en-IN');
+            document.getElementById('res-box').style.display = 'block';
+        });
+    </script>
+</body>
+</html>

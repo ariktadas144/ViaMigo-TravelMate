@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViAmigo - Trip Planner</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .planner-container {
+            max-width: 800px;
+            margin: 5rem auto;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        @media(max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        #results-container {
+            display: none;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        .result-card {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 5px solid var(--primary);
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">🌴 ViAmigo</a>
+        <div class="nav-links">
+            <a href="index.html" data-i18n="nav_home">Home</a>
+            <a href="about.html" data-i18n="nav_about">About</a>
+            <a href="destinations.html" data-i18n="nav_destinations">Destinations</a>
+            <a href="planner.html" data-i18n="nav_planner">Planner</a>
+            <a href="budget.html" data-i18n="nav_budget">Budget</a>
+            <a href="weather.html" data-i18n="nav_weather">Weather</a>
+            <a href="experiences.html" data-i18n="nav_experiences">Experiences</a>
+            <a href="faq.html" data-i18n="nav_faq">FAQ</a>
+            <a href="contact.html" data-i18n="nav_contact">Contact</a>
+        </div>
+        <div class="nav-actions">
+            <a href="profile.html" data-i18n="nav_profile" style="font-weight:600;margin-right:1rem;">Profile</a>
+            <button id="lang-toggle" class="lang-toggle">HI</button>
+        </div>
+    </nav>
+
+    <div class="planner-container">
+        <h1 data-i18n="title_planner" style="text-align: center; margin-bottom: 2rem;">Trip Planner</h1>
+        
+        <form id="planner-form">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Interest / Theme</label>
+                    <select class="form-control" id="interest">
+                        <option value="adventure">Adventure & Outdoors</option>
+                        <option value="relaxation">Relaxation & Spa</option>
+                        <option value="culture">History & Culture</option>
+                        <option value="wildlife">Wildlife & Nature</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Budget Level</label>
+                    <select class="form-control" id="budget-level">
+                        <option value="low">Budget & Backpacking</option>
+                        <option value="medium">Moderate / Standard</option>
+                        <option value="high">Luxury & Premium</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Preferred Weather</label>
+                    <select class="form-control" id="weather-pref">
+                        <option value="sunny">Sunny & Warm</option>
+                        <option value="cold">Snowy & Cold</option>
+                        <option value="mild">Mild & Breezy</option>
+                        <option value="tropical">Tropical & Humid</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Local Environment focus</label>
+                    <select class="form-control" id="environment">
+                        <option value="urban">Urban Cityscape</option>
+                        <option value="ecotourism">Eco-Tourism & Remote</option>
+                        <option value="coastal">Coastal & Beach</option>
+                        <option value="mountains">Mountains & Forests</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button type="button" class="btn-primary" id="btn-submit" data-i18n="btn_submit" style="width: 100%; margin-top: 1.5rem; padding: 1rem; font-size: 1.1rem;">Submit</button>
+        </form>
+
+        <div id="results-container">
+            <h3 style="color:var(--primary); margin-bottom: 1rem;">Suggested Destination</h3>
+            <div class="result-card">
+                <h4 id="res-title" style="font-size: 1.5rem; margin-bottom: 0.5rem;">Costa Rica Eco-Retreat</h4>
+                <p id="res-desc">Perfect for your selected interests. Enjoy tropical vibes, eco-tourism activities, and a balanced budget.</p>
+                <button class="btn-primary" style="margin-top: 1rem;" data-i18n="btn_save">Save Trip</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="translations.js"></script>
+    <script src="main.js"></script>
+    <script>
+        document.getElementById('btn-submit').addEventListener('click', () => {
+            const interest = document.getElementById('interest').value;
+            const weather = document.getElementById('weather-pref').value;
+            
+            const resultsBox = document.getElementById('results-container');
+            const titleBox = document.getElementById('res-title');
+            const descBox = document.getElementById('res-desc');
+            
+            let destTitle = 'Costa Rica Eco-Retreat';
+            let destDesc = 'Perfect for your selected interests. Enjoy tropical vibes, eco-tourism activities, and a balanced budget.';
+            
+            if(interest === 'culture' && weather === 'mild') {
+                destTitle = 'Florence, Italy';
+                destDesc = 'Immerse yourself in history and renaissance culture in a mild, pleasant climate.';
+            } else if(weather === 'cold') {
+                destTitle = 'Swiss Alps Adventure';
+                destDesc = 'Hit the slopes and enjoy cold weather activities in stunning mountainous landscapes.';
+            } else if(interest === 'relaxation' && weather === 'sunny') {
+                destTitle = 'Maldives Beach Resort';
+                destDesc = 'Ultimate relaxation under the sun with crystal clear waters and a luxury touch.';
+            }
+            
+            titleBox.innerText = destTitle;
+            descBox.innerText = destDesc;
+            
+            resultsBox.style.display = 'block';
+        });
+    </script>
+</body>
+</html>

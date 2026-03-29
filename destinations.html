@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViAmigo - Destinations</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .header-bg {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 5rem 5%;
+            text-align: center;
+        }
+        .search-bar {
+            max-width: 600px;
+            margin: 2rem auto 0;
+            display: flex;
+            gap: 1rem;
+        }
+        .search-bar input {
+            flex: 1;
+            padding: 1rem;
+            border-radius: 30px;
+            border: none;
+            outline: none;
+            box-shadow: var(--shadow-md);
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">🌴 ViAmigo</a>
+        <div class="nav-links">
+            <a href="index.html" data-i18n="nav_home">Home</a>
+            <a href="about.html" data-i18n="nav_about">About</a>
+            <a href="destinations.html" data-i18n="nav_destinations">Destinations</a>
+            <a href="planner.html" data-i18n="nav_planner">Planner</a>
+            <a href="budget.html" data-i18n="nav_budget">Budget</a>
+            <a href="weather.html" data-i18n="nav_weather">Weather</a>
+            <a href="experiences.html" data-i18n="nav_experiences">Experiences</a>
+            <a href="faq.html" data-i18n="nav_faq">FAQ</a>
+            <a href="contact.html" data-i18n="nav_contact">Contact</a>
+        </div>
+        <div class="nav-actions">
+            <a href="profile.html" data-i18n="nav_profile" style="font-weight:600;margin-right:1rem;">Profile</a>
+            <button id="lang-toggle" class="lang-toggle">HI</button>
+        </div>
+    </nav>
+
+    <header class="header-bg">
+        <h1 data-i18n="title_destinations" style="font-size: 3rem; color: white;">Popular Destinations</h1>
+        <p style="font-size: 1.2rem; margin-top: 1rem;">Explore stunning locations worldwide.</p>
+        <div class="search-bar">
+            <input type="text" id="search-dest" placeholder="Search a destination...">
+            <button class="btn-primary" style="background: var(--text-dark);">Search</button>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="beach">Beach</button>
+            <button class="filter-btn" data-filter="mountain">Mountains</button>
+            <button class="filter-btn" data-filter="city">City</button>
+        </div>
+
+        <div class="grid-3" id="dest-grid">
+            <div class="card filter-item" data-category="beach">
+                <img src="https://images.unsplash.com/photo-1544550581-5f7ceaf7f992?auto=format&fit=crop&w=600&q=80" alt="Bali" class="card-img">
+                <div class="card-body">
+                    <h3 class="card-title">Bali, Indonesia</h3>
+                    <p style="color:var(--text-light);">Tropical weather, moderate budget, beaches.</p>
+                </div>
+            </div>
+            <div class="card filter-item" data-category="city">
+                <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=600&q=80" alt="Paris" class="card-img">
+                <div class="card-body">
+                    <h3 class="card-title">Paris, France</h3>
+                    <p style="color:var(--text-light);">Culture, history, premium budget.</p>
+                </div>
+            </div>
+            <div class="card filter-item" data-category="mountain">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80" alt="Patagonia" class="card-img">
+                <div class="card-body">
+                    <h3 class="card-title">Patagonia, Argentina</h3>
+                    <p style="color:var(--text-light);">Adventure, cold weather, nature and wildlife.</p>
+                </div>
+            </div>
+            <div class="card filter-item" data-category="city">
+                <img src="https://images.unsplash.com/photo-1533929736458-ca588d08c8be?auto=format&fit=crop&w=600&q=80" alt="London" class="card-img">
+                <div class="card-body">
+                    <h3 class="card-title">London, UK</h3>
+                    <p style="color:var(--text-light);">Urban environment, mild/rainy weather.</p>
+                </div>
+            </div>
+            <div class="card filter-item" data-category="beach">
+                <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=600&q=80" alt="Cancun" class="card-img">
+                <div class="card-body">
+                    <h3 class="card-title">Cancun, Mexico</h3>
+                    <p style="color:var(--text-light);">Sunny, tropical, relaxing beach life.</p>
+                </div>
+            </div>
+            <div class="card filter-item" data-category="mountain">
+                <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=600&q=80" alt="Banff" class="card-img">
+                <div class="card-body">
+                    <h3 class="card-title">Banff, Canada</h3>
+                    <p style="color:var(--text-light);">Mountains, snowy peaks, eco-tourism.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            &copy; 2026 ViAmigo. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="translations.js"></script>
+    <script src="main.js"></script>
+    <script>
+        document.getElementById('search-dest').addEventListener('input', (e) => {
+            const val = e.target.value.toLowerCase();
+            document.querySelectorAll('.filter-item').forEach(item => {
+                const title = item.querySelector('.card-title').innerText.toLowerCase();
+                if(title.includes(val)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

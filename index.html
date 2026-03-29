@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViAmigo - Smart Travel Assistant</title>
+    <meta name="description" content="Plan your ideal vacation based on interest, budget, weather, and more.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">🌴 ViAmigo</a>
+        <div class="nav-links">
+            <a href="index.html" data-i18n="nav_home">Home</a>
+            <a href="about.html" data-i18n="nav_about">About</a>
+            <a href="destinations.html" data-i18n="nav_destinations">Destinations</a>
+            <a href="planner.html" data-i18n="nav_planner">Planner</a>
+            <a href="budget.html" data-i18n="nav_budget">Budget</a>
+            <a href="weather.html" data-i18n="nav_weather">Weather</a>
+            <a href="experiences.html" data-i18n="nav_experiences">Experiences</a>
+            <a href="faq.html" data-i18n="nav_faq">FAQ</a>
+            <a href="contact.html" data-i18n="nav_contact">Contact</a>
+        </div>
+        <div class="nav-actions">
+            <a href="login.html" data-i18n="nav_login" style="font-weight:600;margin-right:1rem;color:var(--primary);">Login</a>
+            <a href="signup.html" class="btn-primary" data-i18n="nav_signup" style="font-weight:600;margin-right:1rem;padding:0.4rem 1rem;">Sign Up</a>
+            <button id="lang-toggle" class="lang-toggle">HI</button>
+        </div>
+    </nav>
+    
+    <header class="hero">
+        <div class="hero-content">
+            <h1 data-i18n="hero_title">Discover Your Perfect Journey</h1>
+            <p data-i18n="hero_subtitle">Plan your ultimate vacation based on your interests, budget, and local environment with ViAmigo.</p>
+            <a href="planner.html" class="btn-primary" data-i18n="hero_btn">Start Planning</a>
+        </div>
+    </header>
+
+    <section class="section">
+        <h2 class="section-title" data-i18n="title_destinations">Popular Destinations</h2>
+        <div class="grid-3">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=600&q=80" alt="Tropical Beach" class="card-img">
+                <div class="card-body">
+                    <h3 class="card-title">Maldives</h3>
+                    <p style="color:var(--text-light); margin-bottom: 1rem;">Perfect weather, amazing beaches, and luxury budget.</p>
+                    <a href="destinations.html" class="btn-primary" style="display:inline-block; font-size: 0.9rem;" data-i18n="btn_explore">Explore More</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="images/swiss_alps.png" alt="Swiss Alps" class="card-img">
+                <div class="card-body">
+                    <h3 class="card-title">Swiss Alps</h3>
+                    <p style="color:var(--text-light); margin-bottom: 1rem;">Winter sports, eco-tourism, moderate to high budget.</p>
+                    <a href="destinations.html" class="btn-primary" style="display:inline-block; font-size: 0.9rem;" data-i18n="btn_explore">Explore More</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=600&q=80" alt="Dubai City" class="card-img">
+                <div class="card-body">
+                    <h3 class="card-title">Dubai, UAE</h3>
+                    <p style="color:var(--text-light); margin-bottom: 1rem;">Luxurious lifestyle, hot weather, modern architecture.</p>
+                    <a href="destinations.html" class="btn-primary" style="display:inline-block; font-size: 0.9rem;" data-i18n="btn_explore">Explore More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h3 data-i18n="footer_about">About ViAmigo</h3>
+                <p data-i18n="footer_desc" style="margin-top:1rem;color:var(--text-light)">Your smart travel assistant providing personalized experiences worldwide based on weather, budget, and local ecology.</p>
+            </div>
+            <div>
+                <h3 data-i18n="footer_links">Quick Links</h3>
+                <ul style="margin-top:1rem; line-height:2;">
+                    <li><a href="about.html" data-i18n="nav_about">About Us</a></li>
+                    <li><a href="faq.html" data-i18n="nav_faq">FAQ</a></li>
+                    <li><a href="contact.html" data-i18n="nav_contact">Contact Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 data-i18n="footer_contact">Get In Touch</h3>
+                <p style="margin-top:1rem;color:var(--text-light)">📍 123 Global Way<br>📧 hello@travelmate.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 ViAmigo. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="translations.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

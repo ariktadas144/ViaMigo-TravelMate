@@ -1,0 +1,100 @@
+const translations = {
+  en: {
+    "nav_home": "Home",
+    "nav_about": "About",
+    "nav_planner": "Trip Planner",
+    "nav_destinations": "Destinations",
+    "nav_weather": "Weather",
+    "nav_budget": "Budget",
+    "nav_experiences": "Experiences",
+    "nav_contact": "Contact Us",
+    "nav_faq": "FAQ",
+    "nav_profile": "Profile",
+    "nav_login": "Login",
+    "nav_signup": "Sign Up",
+    
+    "hero_title": "Discover Your Perfect Journey",
+    "hero_subtitle": "Plan your ultimate vacation based on your interests, budget, and local environment with ViAmigo.",
+    "hero_btn": "Start Planning",
+    
+    "footer_about": "About ViAmigo",
+    "footer_desc": "Your smart travel assistant providing personalized experiences worldwide based on weather, budget, and local ecology.",
+    "footer_links": "Quick Links",
+    "footer_contact": "Get In Touch",
+    
+    "title_about": "About Us",
+    "title_destinations": "Popular Destinations",
+    "title_planner": "Trip Planner",
+    "title_weather": "Weather & Environment",
+    "title_budget": "Budget Calculator",
+    "title_experiences": "Curated Experiences",
+    "title_contact": "Contact Us",
+    "title_faq": "Frequently Asked Questions",
+    "title_profile": "My Profile",
+    "title_login": "Welcome Back!",
+    "title_signup": "Create an Account",
+
+    "label_name": "Full Name",
+    "label_email": "Email Address",
+    "label_password": "Password",
+
+    "link_signup": "Sign Up",
+    "link_login": "Login",
+
+    "btn_submit": "Submit",
+    "btn_calculate": "Calculate",
+    "btn_explore": "Explore More",
+    "btn_save": "Save Trip",
+    "btn_login_submit": "Login",
+    "btn_signup_submit": "Sign Up"
+  },
+  hi: {
+    "nav_home": "होम",
+    "nav_about": "हमारे बारे में",
+    "nav_planner": "ट्रिप प्लानर",
+    "nav_destinations": "मंज़िलें",
+    "nav_weather": "मौसम",
+    "nav_budget": "बजट",
+    "nav_experiences": "अनुभव",
+    "nav_contact": "संपर्क करें",
+    "nav_faq": "सामान्य प्रश्न",
+    "nav_profile": "प्रोफ़ाइल",
+    "nav_login": "लॉग इन",
+    "nav_signup": "साइन अप",
+    
+    "hero_title": "अपनी परफेक्ट यात्रा खोजें",
+    "hero_subtitle": "ViAmigo के साथ अपनी रुचियों, बजट और पर्यावरण के आधार पर अपनी बेहतरीन छुट्टियों की योजना बनाएं।",
+    "hero_btn": "योजना बनाना शुरू करें",
+    
+    "footer_about": "ViAmigo के बारे में",
+    "footer_desc": "आपका स्मार्ट ट्रैवल असिस्टेंट जो मौसम, बजट और स्थानीय पारिस्थितिकी के आधार पर दुनिया भर में व्यक्तिगत अनुभव प्रदान करता है।",
+    "footer_links": "क्विक लिंक्स",
+    "footer_contact": "संपर्क करें",
+    
+    "title_about": "हमारे बारे में",
+    "title_destinations": "लोकप्रिय मंज़िलें",
+    "title_planner": "ट्रिप प्लानर",
+    "title_weather": "मौसम और पर्यावरण",
+    "title_budget": "बजट कैलकुलेटर",
+    "title_experiences": "विशेष अनुभव",
+    "title_contact": "संपर्क करें",
+    "title_faq": "सामान्य प्रश्न",
+    "title_profile": "मेरी प्रोफ़ाइल",
+    "title_login": "वापसी पर स्वागत है!",
+    "title_signup": "एक खाता बनाएँ",
+
+    "label_name": "पूरा नाम",
+    "label_email": "ईमेल पता",
+    "label_password": "पासवर्ड",
+
+    "link_signup": "साइन अप",
+    "link_login": "लॉग इन",
+
+    "btn_submit": "जमा करें",
+    "btn_calculate": "गणना करें",
+    "btn_explore": "और खोजें",
+    "btn_save": "ट्रिप सेव करें",
+    "btn_login_submit": "लॉग इन",
+    "btn_signup_submit": "साइन अप"
+  }
+};

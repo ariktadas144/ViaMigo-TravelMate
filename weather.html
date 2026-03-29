@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViAmigo - Weather</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .weather-banner {
+            background: url('https://images.unsplash.com/photo-1561553873-e8491a564fd0?auto=format&fit=crop&w=1200&q=80') center/cover;
+            padding: 6rem 5%;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+        .weather-banner::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1;
+        }
+        .weather-banner h1 { z-index: 2; position: relative; color: white;}
+        .info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--secondary);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">🌴 ViAmigo</a>
+        <div class="nav-links">
+            <a href="index.html" data-i18n="nav_home">Home</a>
+            <a href="about.html" data-i18n="nav_about">About</a>
+            <a href="destinations.html" data-i18n="nav_destinations">Destinations</a>
+            <a href="planner.html" data-i18n="nav_planner">Planner</a>
+            <a href="budget.html" data-i18n="nav_budget">Budget</a>
+            <a href="weather.html" data-i18n="nav_weather">Weather</a>
+            <a href="experiences.html" data-i18n="nav_experiences">Experiences</a>
+            <a href="faq.html" data-i18n="nav_faq">FAQ</a>
+            <a href="contact.html" data-i18n="nav_contact">Contact</a>
+        </div>
+        <div class="nav-actions">
+            <a href="profile.html" data-i18n="nav_profile" style="font-weight:600;margin-right:1rem;">Profile</a>
+            <button id="lang-toggle" class="lang-toggle">HI</button>
+        </div>
+    </nav>
+
+    <header class="weather-banner">
+        <h1 data-i18n="title_weather" style="font-size: 3rem;">Weather & Environment</h1>
+    </header>
+
+    <section class="section" style="max-width: 900px; margin: 0 auto;">
+        <div class="info-card">
+            <h2 style="color: var(--primary); margin-bottom: 1rem;">Climate Impact on Travel</h2>
+            <p>Choosing the right weather is crucial for a great vacation. From tropical hurricanes to heavy monsoon seasons, our platform helps you plan effectively around local environmental conditions.</p>
+        </div>
+        
+        <div class="info-card" style="border-left-color: var(--primary);">
+            <h2 style="color: var(--primary); margin-bottom: 1rem;">Eco-Tourism & Sustainability</h2>
+            <p>Our environment metric allows you to discover eco-friendly locations. Opt for remote eco-retreats, support local businesses, and engage in carbon-neutral activities to combat climate change while having fun.</p>
+        </div>
+        
+        <h3 style="margin: 3rem 0 1rem; color: var(--text-dark);">Check Live Conditions</h3>
+        <div class="search-bar" style="max-width: 100%; display: flex; gap: 1rem;">
+            <input type="text" class="form-control" id="weather-search" placeholder="Enter city name..." style="flex: 1;">
+            <button class="btn-primary" id="btn-weather" style="border-radius: 8px;">Check Weather</button>
+        </div>
+        <div id="weather-result" style="display:none; margin-top:2rem; padding: 1.5rem; background: #e0f2fe; border-radius: 10px;">
+            <h4 id="w-city" style="font-size: 1.5rem; color: #0369a1;">City</h4>
+            <div style="font-size: 3rem; font-weight: 800; color: #0284c7;" id="w-temp">25°C</div>
+            <p id="w-desc" style="color: #0c4a6e; font-size: 1.1rem; margin-top: 0.5rem;">Sunny and Clear</p>
+        </div>
+    </section>
+
+    <script src="translations.js"></script>
+    <script src="main.js"></script>
+    <script>
+        document.getElementById('btn-weather').addEventListener('click', () => {
+            const city = document.getElementById('weather-search').value;
+            if(!city) return;
+            document.getElementById('w-city').innerText = city.toUpperCase();
+            document.getElementById('w-temp').innerText = (Math.floor(Math.random() * 30) + 10) + '°C';
+            const conditions = ['Sunny', 'Rainy', 'Cloudy', 'Clear', 'Windy'];
+            document.getElementById('w-desc').innerText = conditions[Math.floor(Math.random() * conditions.length)];
+            document.getElementById('weather-result').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
